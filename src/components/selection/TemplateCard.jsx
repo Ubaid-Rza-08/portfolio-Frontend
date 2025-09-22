@@ -22,6 +22,20 @@ const TemplateCard = ({ template, isSelected, onSelect }) => {
       features: ['Luxury', 'Premium', 'Executive'],
       icon: '👔',
       preview: 'bg-gradient-to-br from-blue-900 to-purple-900'
+    },
+    legal: {
+      name: 'Legal Professional',
+      description: 'Elegant design for lawyers and attorneys with professional typography and trust-building elements',
+      features: ['Professional', 'Trustworthy', 'Legal'],
+      icon: '⚖️',
+      preview: 'bg-gradient-to-br from-blue-800 to-gray-900'
+    },
+    educational: {
+      name: 'Educational Portfolio',
+      description: 'Vibrant design for teachers and educators with interactive elements and clean organization',
+      features: ['Vibrant', 'Educational', 'Interactive'],
+      icon: '📚',
+      preview: 'bg-gradient-to-br from-green-500 to-yellow-500'
     }
   };
 
@@ -37,21 +51,21 @@ const TemplateCard = ({ template, isSelected, onSelect }) => {
       tabIndex={0}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelect()}
     >
-      <div className={`w-full h-50 flex items-center justify-center text-5xl relative overflow-hidden ${templateData.preview}`}>
+      <div className={`w-full h-40 sm:h-50 flex items-center justify-center text-4xl sm:text-5xl relative overflow-hidden ${templateData.preview}`}>
         <div className="absolute inset-0 opacity-50" style={{
           backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px)',
           backgroundSize: '20px 20px'
         }}></div>
         <span className="relative z-10">{templateData.icon}</span>
       </div>
-      <div className="p-8">
-        <div className="text-2xl font-bold text-gray-900 mb-3 tracking-tight">{templateData.name}</div>
-        <div className="text-gray-600 text-base leading-relaxed mb-4">{templateData.description}</div>
+      <div className="p-4 sm:p-8">
+        <div className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 tracking-tight">{templateData.name}</div>
+        <div className="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">{templateData.description}</div>
         <div className="flex flex-wrap gap-2">
           {templateData.features.map((feature, index) => (
             <span 
               key={index} 
-              className={`px-3.5 py-2 rounded-xl text-xs font-medium ${
+              className={`px-2 sm:px-3.5 py-1 sm:py-2 rounded-xl text-xs font-medium ${
                 isSelected ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700'
               }`}
             >

@@ -4,6 +4,8 @@ import SelectionScreen from './components/selection/SelectionScreen';
 import ModernTemplate from './components/templates/ModernTemplate';
 import ClassicTemplate from './components/templates/ClassicTemplate';
 import ExecutiveTemplate from './components/templates/ExecutiveTemplate';
+import LegalTemplate from './components/templates/LegalTemplate';
+import EducationalTemplate from './components/templates/EducationalTemplate';
 import BackButton from './components/common/BackButton';
 
 const App = () => {
@@ -39,6 +41,7 @@ const App = () => {
       }
     } catch (err) {
       console.error('Error selecting user:', err);
+      setError('Failed to fetch user details');
     }
   };
 
@@ -68,6 +71,10 @@ const App = () => {
         return <ClassicTemplate user={selectedUser} />;
       case 'executive':
         return <ExecutiveTemplate user={selectedUser} />;
+      case 'legal':
+        return <LegalTemplate user={selectedUser} />;
+      case 'educational':
+        return <EducationalTemplate user={selectedUser} />;
       default:
         return null;
     }

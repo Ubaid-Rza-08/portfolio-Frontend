@@ -1,25 +1,99 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useEffect } from 'react';
+import { api } from './services/api';
+import SelectionScreen from './components/selection/SelectionScreen';
+import ModernTemplate from './components/templates/ModernTemplate';
+import ClassicTemplate from './components/templates/ClassicTemplate';
+import ExecutiveTemplate from './components/templates/ExecutiveTemplate';
+import BackButton from './components/common/BackButton';
 
-function App() {
+const App = () => {
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [selectedUser, setSelectedUser] = useState(null);
+  const [selectedTemplate, setSelectedTemplate] = useState(null);
+  const [showPortfolio, setShowPortfolio] = useState(false);
+
+  useEffect(() => {
+    loadUsers();
+  }, []);
+
+  const loadUsers = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const userData = await api.getUsers();
+      setUsers(userData);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleUserSelect = async (user) => {
+    try {
+      const userData = await api.getUserById(user.id);
+      if (userData.length > 0) {
+        setSelectedUser(userData[0]);
+      }
+    } catch (err) {
+      console.error('Error selecting user:', err);
+    }
+  };
+
+  const handleTemplateSelect = (template) => {
+    setSelectedTemplate(template);
+  };
+
+  const handleContinue = () => {
+    if (selectedUser && selectedTemplate) {
+      setShowPortfolio(true);
+    }
+  };
+
+  const handleBack = () => {
+    setShowPortfolio(false);
+    setSelectedUser(null);
+    setSelectedTemplate(null);
+  };
+
+  const renderTemplate = () => {
+    if (!selectedUser || !selectedTemplate) return null;
+
+    switch (selectedTemplate) {
+      case 'modern':
+        return <ModernTemplate user={selectedUser} />;
+      case 'classic':
+        return <ClassicTemplate user={selectedUser} />;
+      case 'executive':
+        return <ExecutiveTemplate user={selectedUser} />;
+      default:
+        return null;
+    }
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="min-h-screen">
+      <BackButton onBack={handleBack} visible={showPortfolio} />
+      
+      {!showPortfolio ? (
+        <SelectionScreen
+          users={users}
+          loading={loading}
+          error={error}
+          selectedUser={selectedUser}
+          selectedTemplate={selectedTemplate}
+          onUserSelect={handleUserSelect}
+          onTemplateSelect={handleTemplateSelect}
+          onContinue={handleContinue}
+          onRetry={loadUsers}
+        />
+      ) : (
+        renderTemplate()
+      )}
     </div>
   );
-}
+};
 
 export default App;
